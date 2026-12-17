@@ -27,6 +27,10 @@ function App() {
     }
   }
 
+  function coolLab(){
+    setLabHeat(Math.max(0, labHeat - 20));
+  }
+
   useEffect(() => {
     const timer = setInterval(() => {
       setGoop((current) => current + interns);
@@ -48,6 +52,8 @@ function App() {
       <button onClick={() => setGoop(goop + goopPerClick)}>🧪</button> 
       <button onClick={() => buyHamster()}>🐹 (Cost: {hamsterCost} goop)</button>
       <button onClick={() => buyIntern()}>👨‍💼 Juan the Intern (Cost: {internCost} goop)</button>
+      <button onClick={() => coolLab()}>❄️ Cool Lab (Cost: 20 lab heat)</button>
+      {labHeat >= 100 && <p style={{color: 'red'}}>Warning: Lab is overheating!</p>}
     </main>
   );
 }

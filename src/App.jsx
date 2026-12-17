@@ -3,10 +3,11 @@ import { useState, useEffect } from 'react';
 function App() {
   const [goop, setGoop] = useState(0);
   const [hamsters, setHamsters] = useState(0);
-  const hamsterCost = 10;
+  const hamsterCost = 10 + hamsters * 5;
   const goopPerClick = 1 + hamsters;
   const [interns, setInterns] = useState(0);
-  const internCost = 50;
+  const internCost = 50 + interns * 25;
+  const [labHeat, setLabHeat] = useState(0);
 
   function buyHamster() {
     if (goop >= hamsterCost) {
@@ -29,10 +30,11 @@ function App() {
   useEffect(() => {
     const timer = setInterval(() => {
       setGoop((current) => current + interns);
+      setLabHeat((current) => current + hamsters + interns);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [interns]);
+  }, [hamsters, interns]);
 
   return (
     <main>
@@ -41,10 +43,11 @@ function App() {
       <p>Goop: {goop}</p> 
       <p>Hamsters: {hamsters}</p> 
       <p>Interns: {interns}</p>
+      <p>Lab Heat: {labHeat}%</p>
       
       <button onClick={() => setGoop(goop + goopPerClick)}>🧪</button> 
-      <button onClick={() => buyHamster()}>🐹</button>
-      <button onClick={() => buyIntern()}>Juan (Cost: {internCost} goop) 👨‍💼</button>
+      <button onClick={() => buyHamster()}>🐹 (Cost: {hamsterCost} goop)</button>
+      <button onClick={() => buyIntern()}>👨‍💼 Juan the Intern (Cost: {internCost} goop)</button>
     </main>
   );
 }
